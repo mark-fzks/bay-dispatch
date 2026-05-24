@@ -10,6 +10,7 @@
 | 2 | [Level Generation](research/02-level-generation.md) | Academic approaches (BDDs, full enumeration), Fogleman's 3-phase generation pipeline, adapted approach for Bay Dispatch (grid × queue × bays state space), difficulty factors |
 | 3 | [Similar Games](research/03-similar-games.md) | Rush Hour, Unblock Me, Color Cars Slide Puzzle, Parking Jam/Car Jam, competitive positioning matrix |
 | 4 | [MVP Design](research/04-mvp-design.md) | Recommended MVP scope, data model, UI layout, level JSON format, difficulty tiers, generation pipeline, technology stack, open questions for review |
+| 5 | [**Corrected Mechanic**](research/05-corrected-mechanic.md) | Confirmed: Rush Hour-style sliding + forward exits to bays, perpendicular blocking, lane blocking, combined state space |
 
 ## Key Findings
 

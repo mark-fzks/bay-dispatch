@@ -175,12 +175,24 @@ Seed → Random Vehicle Placement → Validate (no full rows/cols)
 
 ---
 
+## Mechanic Confirmation (from user)
+
+- ✅ Rush Hour-style sliding: axis-locked, perpendicular blocking
+- ✅ Cars drive **forward off the grid** to reach bays (not sideways to a single exit)
+- ✅ Grid sliding + queue management + bay logistics = combined state space
+- ✅ Forward blocking matters too (cars in same column block each other)
+- ✅ Both sideways sliding AND perpendicular blocking are present
+
 ## Open Questions for Review
 
-1. **Can vehicles of same color share bays?** If a red bus (capacity 8) is partially filled with 3 reds and stalls, can another red car dock at a different bay and take the remaining red passengers? **Recommendation: Yes** — adds strategic depth.
+1. **Bay placement:** Bays are at the bottom edge. Only vertical cars can drive forward into bays directly. Horizontal cars must either: (a) reach a bay via a sideways exit, or (b) only serve as blockers/obstacles. Which?
 
-2. **What happens when queue runs out of a color mid-load?** Vehicle stays partially filled, bay blocked. This IS the lose-condition pressure.
+2. **Can vehicles of same color share bays?** If a red bus (capacity 8) is partially filled with 3 reds and stalls, can a second red car dock at another bay and take remaining reds? **Recommendation: Yes** — adds strategic depth.
 
-3. **Can a stalled vehicle ever leave?** Only if the queue later produces more matching passengers (unlikely since queue is FIFO). **Recommendation: Stalled vehicles are stuck forever** — this is the core tension.
+3. **What happens when queue runs out of a color mid-load?** Vehicle stays partially filled, bay blocked. This IS the lose-condition pressure.
 
-4. **Move counter: steps or slides?** Slides (variable-distance moves) feel more natural to players. A slide of 3 cells counts as 1 move.
+4. **Can a stalled vehicle ever leave?** Only if the queue later produces more matching people. Since queue is FIFO and vehicle is stuck, this is unlikely. **Recommendation: Stalled vehicles are stuck forever** — core tension.
+
+5. **Move counter: steps or slides?** Slides (variable-distance moves) feel more natural. A slide of 3 cells = 1 move.
+
+6. **Grid size?** 6×6 fits Rush Hour conventions and is tractable for BFS generation. Larger grids explode combinatorially.
